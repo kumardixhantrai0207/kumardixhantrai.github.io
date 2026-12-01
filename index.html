@@ -13,11 +13,23 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap"
     rel="stylesheet" />
 
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme-mode');
+      var mode = (saved === 'system' || saved === 'light' || saved === 'dark') ? saved : 'system';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.documentElement.setAttribute('data-theme', resolved);
+    })();
+  </script>
+
   <style>
     /* ============================================
        DESIGN TOKENS
        ============================================ */
     :root {
+      color-scheme: dark;
       --bg-base: #020810;
       --bg-surface: #0A1628;
       --accent-teal: #00D4AA;
@@ -35,6 +47,7 @@
     }
 
     html[data-theme="light"] {
+      color-scheme: light;
       --bg-base: #F8FAFC;
       --bg-surface: #FFFFFF;
       --accent-teal: #0D9488;
@@ -142,21 +155,17 @@
       transition: transform 0.5s var(--ease-out-expo), opacity 0.5s var(--ease-out-expo);
       stroke: currentColor;
     }
-    html[data-theme="dark"] .sun-icon {
+    .theme-toggle-btn .sun-icon,
+    .theme-toggle-btn .moon-icon,
+    .theme-toggle-btn .system-icon {
       transform: rotate(90deg) scale(0);
       opacity: 0;
     }
-    html[data-theme="dark"] .moon-icon {
+    html[data-theme-mode="system"] .theme-toggle-btn .system-icon,
+    html[data-theme-mode="light"] .theme-toggle-btn .sun-icon,
+    html[data-theme-mode="dark"] .theme-toggle-btn .moon-icon {
       transform: rotate(0deg) scale(1);
       opacity: 1;
-    }
-    html[data-theme="light"] .sun-icon {
-      transform: rotate(0deg) scale(1);
-      opacity: 1;
-    }
-    html[data-theme="light"] .moon-icon {
-      transform: rotate(-90deg) scale(0);
-      opacity: 0;
     }
 
     /* Left-Side Vertical Scroll Tracker */
@@ -318,6 +327,7 @@
       line-height: 1.6;
       overflow-x: hidden;
       cursor: none;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     a {
@@ -393,6 +403,11 @@
       background: #020810CC;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+    }
+
+    html[data-theme="light"] #nav.scrolled {
+      background: rgba(248, 250, 252, 0.85);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .nav-logo {
@@ -1858,7 +1873,13 @@
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </div>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Theme: System" title="Theme: System (click to switch to Light)">
+        <!-- System / Auto icon -->
+        <svg class="system-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
         <!-- Sun icon -->
         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
@@ -3072,30 +3093,65 @@
       window.addEventListener('load', handleTimelineScroll);
 
       // ==========================================
-      // THEME TOGGLE & PERSISTENCE
+      // THEME TOGGLE & SYSTEM PREFERENCE SYNC
       // ==========================================
       const themeToggleBtn = document.getElementById('theme-toggle');
-      
-      // Setup initial theme
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-      } else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-      }
-      
-      // Init particles after theme detection
-      initParticles();
+      const THEME_MODES = ['system', 'light', 'dark'];
+      const systemColorScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
-      function toggleTheme() {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        
+      function getSavedThemeMode() {
+        const saved = localStorage.getItem('theme-mode');
+        return THEME_MODES.includes(saved) ? saved : 'system';
+      }
+
+      function applyTheme(mode, persist) {
+        const resolved = mode === 'system' ? (systemColorScheme.matches ? 'dark' : 'light') : mode;
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        document.documentElement.setAttribute('data-theme', resolved);
+
+        if (persist) {
+          localStorage.setItem('theme-mode', mode);
+        }
+
+        if (themeToggleBtn) {
+          const labels = {
+            system: `Theme: System (${resolved === 'dark' ? 'Dark' : 'Light'}) — click to switch to Light`,
+            light: 'Theme: Light — click to switch to Dark',
+            dark: 'Theme: Dark — click to follow System'
+          };
+          themeToggleBtn.setAttribute('aria-label', labels[mode]);
+          themeToggleBtn.setAttribute('title', labels[mode]);
+        }
+
         // Reinitialize particles to use the correct contrast and colors
         initParticles();
+        if (prefersReducedMotion) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(p => {
+            p.currentOpacity = p.opacity;
+            p.draw();
+          });
+        }
+      }
+
+      applyTheme(getSavedThemeMode(), false);
+
+      function handleSystemThemeChange() {
+        if (getSavedThemeMode() === 'system') {
+          applyTheme('system', false);
+        }
+      }
+
+      if (systemColorScheme.addEventListener) {
+        systemColorScheme.addEventListener('change', handleSystemThemeChange);
+      } else if (systemColorScheme.addListener) {
+        systemColorScheme.addListener(handleSystemThemeChange);
+      }
+
+      function toggleTheme() {
+        const currentMode = getSavedThemeMode();
+        const nextMode = THEME_MODES[(THEME_MODES.indexOf(currentMode) + 1) % THEME_MODES.length];
+        applyTheme(nextMode, true);
       }
 
       if (themeToggleBtn) {

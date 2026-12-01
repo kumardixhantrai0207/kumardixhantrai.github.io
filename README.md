@@ -8,10 +8,10 @@ Live Link: [kumardixhantrai0207.github.io/kumardixhantrai.github.io](https://kum
 
 ## 🚀 Key Features
 
-### 1. Light & Dark Themes
-* Integrated a smooth theme-toggle switcher in the header.
-* Persistent memory using `localStorage` to save user selection across sessions.
-* Synchronized interactive particle canvas background (particles dynamically adjust opacity and contrast according to the selected theme).
+### 1. System-Aware Light & Dark Themes
+* Automatically follows the OS `prefers-color-scheme` dark/light mode setting by default, updating live when system appearance changes.
+* 3-state header theme switcher (`System` → `Light` → `Dark`) with persistent `localStorage` memory across sessions.
+* Synchronized interactive particle canvas background (particles dynamically adjust opacity and contrast according to the active theme).
 
 ### 2. Custom Inline SVG Illustrations
 Each initiative features a custom split-pane layout containing interactive diagrams built entirely in responsive, theme-aware SVGs:
