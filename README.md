@@ -1,6 +1,6 @@
 # Kumar Dixhant Rai — Professional Portfolio
 
-A premium, interactive, and fully responsive single-page portfolio website showcasing experience in **Research Administration, Operations Management, and Data & AI Engineering**.
+A premium, interactive, and fully responsive single-page portfolio website showcasing experience in **Program & Operations Management, Research Governance, and Data & AI Analytics**.
 
 Live Link: [kumardixhantrai0207.github.io/kumardixhantrai.github.io](https://kumardixhantrai0207.github.io/kumardixhantrai.github.io/)
 
@@ -27,7 +27,7 @@ Each project features a custom split-pane layout containing interactive diagrams
 
 ### 4. Detailed Experience & Coursework tags
 * Coursework records formatted into responsive tag grids with hover highlights.
-* Comprehensive outline of grant planning operations (reconciling a $2.2M sponsored research portfolio across 7 NSF & NIH awards).
+* Comprehensive outline of grant planning operations (managing a $2.2M+ sponsored research portfolio across 7 NSF, NIH & industry awards, resolving $186K in discrepancies).
 
 ---
 

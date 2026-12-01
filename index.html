@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kumar Dixhant Rai — Research Administration · Operations · Data &amp; AI Engineering</title>
+  <title>Kumar Dixhant Rai — Program &amp; Operations Management · Research Governance · Data &amp; AI Analytics</title>
   <meta name="description"
-    content="Portfolio of Kumar Dixhant Rai — M.S. Engineering Management student at CSUN with expertise in research grant administration, operations management, and data & AI engineering. Administered $2.2M+ in sponsored research funding." />
+    content="Portfolio of Kumar Dixhant Rai — Program and Operations Management professional (M.S. Engineering Management, CSUN) with 3 years of experience leading program operations, strategic planning, sponsored research governance ($2.2M+), and data analytics." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1227,14 +1227,69 @@
        VISUAL ACCENTS & ILLUSTRATION STYLES
        ============================================ */
     .highlight-text {
-      background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-blue) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      background-size: 200% auto;
+      transition: filter 0.3s;
+    }
+    
+    /* Default gradient if no color override is specified */
+    .highlight-text:not([class*="color-"]) {
+      background-image: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-blue) 100%);
       filter: drop-shadow(0 2px 10px rgba(0, 212, 170, 0.15));
     }
-    html[data-theme="light"] .highlight-text {
+    html[data-theme="light"] .highlight-text:not([class*="color-"]) {
       filter: drop-shadow(0 2px 6px rgba(13, 148, 136, 0.1));
+    }
+
+    /* Vibrant Multicolor Bright Gradients */
+    .color-rainbow {
+      background-image: linear-gradient(135deg, #FF0080 0%, #FF8C00 50%, #4FACFE 100%);
+      filter: drop-shadow(0 2px 12px rgba(255, 0, 128, 0.3));
+    }
+    html[data-theme="light"] .color-rainbow {
+      filter: drop-shadow(0 2px 8px rgba(255, 0, 128, 0.15));
+    }
+
+    .color-orange-red {
+      background-image: linear-gradient(135deg, #FF3E6C 0%, #FF8008 100%);
+      filter: drop-shadow(0 2px 10px rgba(255, 62, 108, 0.25));
+    }
+    html[data-theme="light"] .color-orange-red {
+      filter: drop-shadow(0 2px 6px rgba(255, 62, 108, 0.12));
+    }
+
+    .color-emerald-green {
+      background-image: linear-gradient(135deg, #00FF87 0%, #38ef7d 100%);
+      filter: drop-shadow(0 2px 10px rgba(0, 255, 135, 0.25));
+    }
+    html[data-theme="light"] .color-emerald-green {
+      filter: drop-shadow(0 2px 6px rgba(0, 255, 135, 0.12));
+    }
+
+    .color-purple-pink {
+      background-image: linear-gradient(135deg, #FF0080 0%, #7F00FF 100%);
+      filter: drop-shadow(0 2px 10px rgba(255, 0, 128, 0.25));
+    }
+    html[data-theme="light"] .color-purple-pink {
+      filter: drop-shadow(0 2px 6px rgba(255, 0, 128, 0.12));
+    }
+
+    .color-yellow-orange {
+      background-image: linear-gradient(135deg, #FFE000 0%, #FF8C00 100%);
+      filter: drop-shadow(0 2px 10px rgba(255, 140, 0, 0.25));
+    }
+    html[data-theme="light"] .color-yellow-orange {
+      filter: drop-shadow(0 2px 6px rgba(255, 140, 0, 0.12));
+    }
+    
+    .color-cyan-blue {
+      background-image: linear-gradient(135deg, #00F2FE 0%, #4FACFE 100%);
+      filter: drop-shadow(0 2px 10px rgba(0, 242, 254, 0.25));
+    }
+    html[data-theme="light"] .color-cyan-blue {
+      filter: drop-shadow(0 2px 6px rgba(0, 242, 254, 0.12));
     }
 
     /* Abstract Background Lines Decorators */
@@ -1858,20 +1913,23 @@
         <span class="hero-word">Rai</span>
       </h1>
       <p class="hero-sub">
-        <span class="hero-word">Research</span>
-        <span class="hero-word">Administration</span>
-        <span class="hero-word">·</span>
+        <span class="hero-word">Program</span>
+        <span class="hero-word">&amp;</span>
         <span class="hero-word">Operations</span>
+        <span class="hero-word">Management</span>
+        <span class="hero-word">·</span>
+        <span class="hero-word">Research</span>
+        <span class="hero-word">Governance</span>
         <span class="hero-word">·</span>
         <span class="hero-word">Data</span>
         <span class="hero-word">&amp;</span>
         <span class="hero-word">AI</span>
-        <span class="hero-word">Engineering</span>
+        <span class="hero-word">Analytics</span>
       </p>
 
       <div class="hero-stat">
-        <div class="hero-stat-number highlight-text" id="stat-counter">$0</div>
-        <div class="hero-stat-label">in sponsored research funding administered</div>
+        <div class="hero-stat-number highlight-text color-rainbow" id="stat-counter">$0</div>
+        <div class="hero-stat-label">in sponsored research programs managed</div>
       </div>
 
       <div class="hero-cta-row">
@@ -1933,17 +1991,18 @@
           <div class="about-image-overlay"></div>
         </div>
         <div class="about-stat-display">
-          <span class="about-stat-number highlight-text">04</span>
-          <span class="about-stat-unit highlight-text"> YRS</span>
-          <div class="about-stat-label">combined experience</div>
+          <span class="about-stat-number highlight-text color-cyan-blue">03</span>
+          <span class="about-stat-unit highlight-text color-cyan-blue"> YRS</span>
+          <div class="about-stat-label">years of experience</div>
         </div>
       </div>
       <div class="about-text reveal">
-        STEM-designated M.S. Engineering Management student at California State University Northridge with 4 years of
-        combined experience in research grant administration, financial oversight, operations management, and
-        cross-functional coordination. Administered $2.2 Million+ in sponsored research funding across 7 concurrent NSF,
-        NIH, and industry grants. Proven record of streamlining reporting cycles, managing compliance frameworks, and
-        driving operational efficiency in academic and industry environments.
+        Program and Operations Management professional (M.S. Engineering Management, CSUN) with 3 years of experience
+        leading day-to-day program operations, strategic planning, and performance improvement initiatives. Currently
+        engineering automated Python and R data pipelines and analytical frameworks for AI-assisted engineering education
+        research. Previously managed administrative governance and compliance for seven sponsored research programs
+        totaling $2.2M+ and directed a five-member operations team for an $11.26M solar portfolio. Skilled in data
+        analysis, cross-functional leadership, and implementing strategic organizational objectives.
       </div>
     </div>
     
@@ -1959,8 +2018,8 @@
               <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
             </svg>
           </div>
-          <h4>Research Administration</h4>
-          <p>Administering NSF and NIH budget tracking, encumbrance forecasting, audits, and Sponsored Research Agreement compliance across a $2.2M+ portfolio.</p>
+          <h4>Program &amp; Operations Management</h4>
+          <p>Directing cross-functional teams, short- and long-term strategic planning, Lean workflow redesign, and formal governance procedures across multi-million-dollar portfolios.</p>
         </div>
         <!-- Pillar 2 -->
         <div class="pillar-card">
@@ -1971,8 +2030,8 @@
               <line x1="12" y1="22.08" x2="12" y2="12"></line>
             </svg>
           </div>
-          <h4>Data &amp; AI Engineering</h4>
-          <p>Developing intelligence platforms with semantic search (FAISS), OCR extraction, NLP study tools, CNN diagnostic modeling, and SQL database management.</p>
+          <h4>Financial &amp; Research Governance</h4>
+          <p>Managing administrative governance, federal regulatory compliance, Cayuse expenditure tracking, variance resolution, and audit readiness across 7 sponsored research programs ($2.2M+).</p>
         </div>
         <!-- Pillar 3 -->
         <div class="pillar-card">
@@ -1982,8 +2041,8 @@
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           </div>
-          <h4>Operations &amp; PM</h4>
-          <p>Leading operations teams, establishing performance dashboards, mapping milestones, optimizing workflows, and reducing error and reporting cycle times.</p>
+          <h4>Data Analysis &amp; Research Pipelines</h4>
+          <p>Engineering automated Python and R data pipelines, Power BI and Tableau dashboards, SQL reporting, and qualitative frameworks for AI-assisted engineering education research.</p>
         </div>
       </div>
     </div>
@@ -1997,15 +2056,15 @@
 
       <!-- Entry 1 -->
       <div class="timeline-entry reveal">
-        <div class="timeline-role">Volunteer Research Student</div>
-        <div class="timeline-org">Department of Mechanical Engineering, CSUN — Northridge, CA</div>
-        <span class="timeline-date">May 2026 – Present</span>
+        <div class="timeline-role">Volunteer Research Assistant</div>
+        <div class="timeline-org">Department of Manufacturing Systems Engineering &amp; Management, Andrew J. Anagnost College of Engineering &amp; Computer Science, CSUN — Northridge, CA</div>
+        <span class="timeline-date">Oct 2026 – Present</span>
         <ul class="timeline-bullets">
-          <li>Conduct research under the supervision of Dr. Heramb Nemlekar; assist with experimental design, data
-            collection, analysis, and literature reviews supporting research development and documentation.</li>
-          <li>Configure kinematic measurement systems and load cells; calibrate sensors to guarantee precise data acquisition for mechanical testing.</li>
-          <li>Collaborate with research teams to interpret results, improve experimental workflows, and maintain
-            organized, efficient laboratory operations.</li>
+          <li>Engineer automated data analysis pipelines in Python and R to evaluate student learning outcomes across
+            AI-assisted deliberate practice experiments, streamlining empirical data processing for faculty research
+            deliverables.</li>
+          <li>Conduct systematic qualitative coding of reflection logs and synthesize deliberate practice literature,
+            establishing standardized analytical frameworks for adaptive curriculum interventions.</li>
         </ul>
       </div>
 
@@ -2013,26 +2072,22 @@
       <div class="timeline-entry reveal">
         <div class="timeline-role">Grant Project Planner &amp; Research Finance Intern</div>
         <div class="timeline-org">College of Science &amp; Mathematics, CSUN — Northridge, CA</div>
-        <span class="timeline-date">Dec 2025 – Present</span>
+        <span class="timeline-date">Dec 2025 – May 2026</span>
         <ul class="timeline-bullets">
-          <li>Administer financial planning, budget oversight, compliance tracking, and milestone documentation under
-            Kevin Barney, PMP, across 7 concurrent sponsored research grants totaling $2.2 Million+.</li>
-          <li>Developed detailed budget structures covering personnel, fringe benefits, travel, lab costs, and
-            indirects; interpreted DTB financial reports to build accurate cost models aligned with agency requirements.
-          </li>
-          <li>Reconciled discrepancies between Sponsored Research Agreements and University Notices of Award; developed
-            alignment notes to reduce audit and rebudgeting risk across fixed-price and cost-reimbursable awards.</li>
-          <li>Tracked burn rates, encumbrances, payroll distributions, and expenditure forecasts across multiple fiscal
-            periods to support PI decision-making and long-term resource planning.</li>
-          <li>Coordinated documentation and reporting workflows across multi-institutional and multi-PI grant
-            environments, improving cross-team communication and compliance readiness.</li>
+          <li>Directed day-to-day administrative activities and financial governance for seven sponsored research programs
+            totaling $2.2M+, maintaining 100% compliance with federal regulatory standards and zero audit findings.</li>
+          <li>Evaluated program operations and budget performance using financial data analysis, identifying variances
+            and resolving $186,000 in discrepancies against original award objectives.</li>
+          <li>Coordinated short-term and long-term strategic planning across seven principal investigators,
+            administrative staff, and institutional partners, ensuring 100% on-time delivery of grant milestones.</li>
+          <li>Improved budget visibility by developing weekly expenditure and timeline dashboards, accelerating financial
+            tracking and preventing fund underutilization across active awards.</li>
         </ul>
         <div class="timeline-grants">
-          <div class="timeline-grants-title">Grant Portfolio (7 Awards)</div>
+          <div class="timeline-grants-title">Program Portfolio (7 Awards)</div>
           <div class="timeline-grants-list">
-            NSF LEAPS ($250K, Dr. Pakzad) · NSF Mathematics ($275K, Dr. Jun Li) · Arla Foods Industry Agreement ($430K+,
-            Dr. Flores) · NSF Chemistry ($345K, Dr. Minehan) · NIH Biology ($443K+, Dr. Loza-Coll) · NSF Geosciences
-            ($191K, Dr. Cecil) · NIH Computational Biology ($295K, Dr. Shiferaw)
+            NSF LEAPS ($250K) · NSF Mathematics ($275K) · Arla Foods ($430K+) · NSF Chemistry ($345K) · NIH Biology
+            ($443K+) · NSF Geosciences ($191K) · NIH Comp. Biology ($295K)
           </div>
         </div>
       </div>
@@ -2040,37 +2095,30 @@
       <!-- Entry 3 -->
       <div class="timeline-entry reveal">
         <div class="timeline-role">Graduate Assistant</div>
-        <div class="timeline-org">Department of Management, California State University Northridge — Northridge, CA
-        </div>
+        <div class="timeline-org">Department of Management, David Nazarian College of Business &amp; Economics, CSUN — Northridge, CA</div>
         <span class="timeline-date">Mar 2025 – Jun 2025</span>
         <ul class="timeline-bullets">
-          <li>Worked under the supervision of Dr. Deone Zell and Dr. Crist S. Khachikian, supporting departmental
-            operations and academic technology initiatives.</li>
-          <li>Contributed to the development of the MASt (Modular Adaptive Study Tracker) platform, an AI-powered
-            adaptive learning system leveraging NLP, OCR, semantic search, and Bloom-aligned assessment generation.</li>
-          <li>Refined Python parsing scripts for unstructured syllabus document processing and mapped competency domains using cosine-similarity indexing.</li>
-          <li>Developed compliance reports and KPI dashboards supporting 120+ students and faculty while streamlining
-            scheduling, performance evaluation, and departmental documentation workflows.</li>
+          <li>Supported the design, development, and implementation of the MASt AI educational platform, managing
+            technical requirements and day-to-day deployment operations for departmental courses.</li>
+          <li>Conducted data analysis and built performance dashboards in Power BI and Excel for 120+ faculty and
+            students, streamlining academic progress tracking and compliance reporting.</li>
         </ul>
       </div>
 
       <!-- Entry 4 -->
       <div class="timeline-entry reveal">
-        <div class="timeline-role">Operations Manager <span
-            style="font-size:14px;color:var(--text-muted);font-weight:400;">(Promoted from Operations Intern)</span>
-        </div>
-        <div class="timeline-org">BSG Solar Eco Energy Pvt. Ltd. — Himachal Pradesh, India (Hybrid)</div>
-        <span class="timeline-date">Jul 2021 – Jul 2024</span>
+        <div class="timeline-role">Project Engineer</div>
+        <div class="timeline-org">BSG Solar Eco Energy Pvt. Ltd. — India</div>
+        <span class="timeline-date">Jul 2022 – Jul 2024</span>
         <ul class="timeline-bullets">
-          <li>Led a 5-member operations team and reported directly to Operations &amp; Technical Head Tanmay Gupta,
-            overseeing daily operations planning, team coordination, and reporting across energy production and finance
-            functions.</li>
-          <li>Streamlined reporting processes reducing cycle time by 30% and errors by 15%; built KPI dashboards
-            tracking energy yield, downtime, and maintenance for faster management decisions.</li>
-          <li>Led seasonal forecasting and trend analysis to support proactive resource allocation; partnered with
-            engineering and finance on cost analysis and investment planning.</li>
-          <li>Supported operations and reporting across energy generation workstreams; contributed to reporting
-            templates and dashboard frameworks later adopted as standard operating procedures.</li>
+          <li>Managed day-to-day program operations for a 22 MW portfolio of 2,000+ solar installations generating
+            $11.26M annually, leading a five-member team to execute cross-functional deliverables on schedule.</li>
+          <li>Drove performance improvement initiatives by redesigning operational reporting workflows, reducing
+            turnaround time by 30% and lowering tracking errors by 15%.</li>
+          <li>Led the design and implementation of Power BI and Excel performance dashboards to monitor organizational
+            metrics and equipment performance, improving visibility across field operations.</li>
+          <li>Established long-term program standards by creating standardized operational templates, achieving
+            company-wide adoption as formal governance procedures.</li>
         </ul>
       </div>
     </div>
@@ -2272,16 +2320,8 @@
           <div class="project-name">Grant Portfolio Dashboard &amp; Budget Tracker</div>
           <div class="project-tech">
             <span class="tech-pill">
-              <svg class="pill-logo python-logo" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25 2.5a1.75 1.75 0 0 0-1.75 1.75v3h3.5a.75.75 0 0 1 .75.75v3.5a1.75 1.75 0 0 0 1.75 1.75h3a1.75 1.75 0 0 0 1.75-1.75v-3.5a3.5 3.5 0 0 0-3.5-3.5h-1v-2a1.75 1.75 0 0 0-1.75-1.75h-3.5zM9.75 21.5a1.75 1.75 0 0 0 1.75-1.75v-3h-3.5a.75.75 0 0 1-.75-.75v-3.5a1.75 1.75 0 0 0-1.75-1.75h-3a1.75 1.75 0 0 0-1.75 1.75v3.5a3.5 3.5 0 0 0 3.5 3.5h1v2a1.75 1.75 0 0 0 1.75 1.75h3.5z" /></svg>
-              Python
-            </span>
-            <span class="tech-pill">
-              <svg class="pill-logo pandas-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #130754;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 12c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 3c-1.66 0-3-1.34-3-3h6c0 1.66-1.34 3-3 3z" /></svg>
-              Pandas
-            </span>
-            <span class="tech-pill">
-              <svg class="pill-logo matplotlib-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #11557c;"><path d="M3 3v18h18" /><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" /></svg>
-              Matplotlib
+              <svg class="pill-logo powerbi-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #F2C811;"><rect x="3" y="12" width="4" height="9" rx="1" /><rect x="10" y="7" width="4" height="14" rx="1" /><rect x="17" y="2" width="4" height="19" rx="1" /></svg>
+              Power BI
             </span>
             <span class="tech-pill">
               <svg class="pill-logo excel-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #107C41;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-7 16V6h6v4a1 1 0 0 0 1 1h4v9H6z"/><path d="M8 10l3 4-3 4h2l2-3 2 3h2l-3-4 3-4h-2l-2 3-2-3H8z"/></svg>
@@ -2295,26 +2335,31 @@
               <svg class="pill-logo sql-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
               SQL
             </span>
+            <span class="tech-pill">Cayuse</span>
+            <span class="tech-pill">
+              <svg class="pill-logo python-logo" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25 2.5a1.75 1.75 0 0 0-1.75 1.75v3h3.5a.75.75 0 0 1 .75.75v3.5a1.75 1.75 0 0 0 1.75 1.75h3a1.75 1.75 0 0 0 1.75-1.75v-3.5a3.5 3.5 0 0 0-3.5-3.5h-1v-2a1.75 1.75 0 0 0-1.75-1.75h-3.5zM9.75 21.5a1.75 1.75 0 0 0 1.75-1.75v-3h-3.5a.75.75 0 0 1-.75-.75v-3.5a1.75 1.75 0 0 0-1.75-1.75h-3a1.75 1.75 0 0 0-1.75 1.75v3.5a3.5 3.5 0 0 0 3.5 3.5h1v2a1.75 1.75 0 0 0 1.75 1.75h3.5z" /></svg>
+              Python
+            </span>
           </div>
           <div class="project-metrics">
             <div class="project-metric">
-              <div class="project-metric-value highlight-text">$2.2M</div>
-              <div class="project-metric-label">funds tracked</div>
+              <div class="project-metric-value highlight-text">$2.2M+</div>
+              <div class="project-metric-label">sponsored funds tracked</div>
             </div>
             <div class="project-metric">
-              <div class="project-metric-value highlight-text">99.8%</div>
-              <div class="project-metric-label">audit reconciliation rate</div>
+              <div class="project-metric-value highlight-text">$186K</div>
+              <div class="project-metric-label">variances resolved</div>
+            </div>
+            <div class="project-metric">
+              <div class="project-metric-value highlight-text">100%</div>
+              <div class="project-metric-label">federal compliance &amp; zero audit findings</div>
             </div>
             <div class="project-metric">
               <div class="project-metric-value highlight-text">7</div>
-              <div class="project-metric-label">concurrent awards</div>
-            </div>
-            <div class="project-metric">
-              <div class="project-metric-value highlight-text">30%</div>
-              <div class="project-metric-label">reporting cycle reduction</div>
+              <div class="project-metric-label">sponsored research awards</div>
             </div>
           </div>
-          <p class="project-desc">Engineered an analytics dashboard and forecasting tool to automate financial oversight for a portfolio of NSF and NIH awards. Built a Python-based pipeline that processes DTB report formats and parses transaction records. Designed predictive burn-rate charts and personnel payroll forecasting models to assist principal investigators with resource planning and reduce compliance audits.</p>
+          <p class="project-desc">Developed weekly expenditure and timeline dashboards to strengthen financial governance and budget visibility across seven NSF, NIH, and industry-sponsored research programs. Applied financial data analysis to detect variances, resolve $186,000 in discrepancies against original award objectives, prevent fund underutilization, and maintain 100% on-time milestone delivery with zero audit findings.</p>
         </div>
         
         <!-- Illustration -->
@@ -2370,65 +2415,50 @@
     <div class="section-label reveal">Skills</div>
 
     <div class="skills-group reveal" id="skills-pm">
-      <div class="skills-group-label">Project &amp; Program Management</div>
+      <div class="skills-group-label">Program &amp; Project Management</div>
       <div class="skills-pills">
-        <span class="skill-pill">Budget planning</span>
-        <span class="skill-pill">Milestone tracking</span>
-        <span class="skill-pill">Compliance reporting</span>
-        <span class="skill-pill">Risk management</span>
-        <span class="skill-pill">Stakeholder coordination</span>
-        <span class="skill-pill">RACI/RAID frameworks</span>
+        <span class="skill-pill">Program operations</span>
+        <span class="skill-pill">Strategic planning</span>
+        <span class="skill-pill">Administrative activities</span>
+        <span class="skill-pill">Governance</span>
+        <span class="skill-pill">Cross-functional leadership</span>
         <span class="skill-pill">
           <svg class="pill-logo agile-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" /></svg>
-          Agile
+          Agile methodology
         </span>
         <span class="skill-pill">
           <svg class="pill-logo jira-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #0052cc;"><path d="M12.5 12.5l-9-9h9v9zm9 0l-9-9h9v9zm0 9l-9-9h9v9z"/></svg>
-          JIRA
+          Jira
         </span>
         <span class="skill-pill">
           <svg class="pill-logo trello-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #0079BF;"><rect x="3" y="3" width="18" height="18" rx="3" /><rect x="6" y="6" width="4" height="10" rx="1" fill="#FFFFFF" /><rect x="14" y="6" width="4" height="6" rx="1" fill="#FFFFFF" /></svg>
           Trello
         </span>
-        <span class="skill-pill">
-          <svg class="pill-logo confluence-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #0052cc;"><path d="M12 2.2a2 2 0 0 0-2 2v6.4a2 2 0 0 0 4 0V4.2a2 2 0 0 0-2-2zM4.2 10a2 2 0 0 0-2 2c0 1.1.9 2 2 2h6.4a2 2 0 0 0 0-4H4.2zm13.6 0a2 2 0 0 0 0 4H20a2 2 0 0 0 0-4h-2.2zM12 13.8a2 2 0 0 0-2 2V20a2 2 0 0 0 4 0v-4.2a2 2 0 0 0-2-2z" /></svg>
-          Confluence
-        </span>
-        <span class="skill-pill">
-          <svg class="pill-logo adobe-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #FF0000;"><path d="M13.966 2H22v17.472l-8.034-17.472zM10.034 2H2v17.472L10.034 2zM12 11.233l4.31 9.423h-2.285l-1.077-2.529H9.052L7.975 20.656H5.69L12 11.233z" /></svg>
-          Adobe Creative Suite
-        </span>
       </div>
     </div>
 
-    <div class="skills-group reveal" id="skills-finance">
-      <div class="skills-group-label">Financial Oversight &amp; Reporting</div>
+    <div class="skills-group reveal" id="skills-ops">
+      <div class="skills-group-label">Operations &amp; Performance Improvement</div>
       <div class="skills-pills">
-        <span class="skill-pill">Grant financial management (NSF/NIH)</span>
-        <span class="skill-pill">Cost modeling</span>
-        <span class="skill-pill">Burn-rate analysis</span>
-        <span class="skill-pill">Fixed-price funding</span>
-        <span class="skill-pill">Cost-reimbursable funding</span>
-        <span class="skill-pill">Audit readiness</span>
-        <span class="skill-pill">Budget reconciliation</span>
+        <span class="skill-pill">Workflow design</span>
+        <span class="skill-pill">Process standardization</span>
+        <span class="skill-pill">Lean principles</span>
+        <span class="skill-pill">Root cause analysis</span>
+        <span class="skill-pill">Quality management</span>
+        <span class="skill-pill">Program objectives implementation</span>
       </div>
     </div>
 
     <div class="skills-group reveal" id="skills-bi">
-      <div class="skills-group-label">Business Intelligence &amp; Analytics</div>
+      <div class="skills-group-label">Data Analysis &amp; Reporting</div>
       <div class="skills-pills">
-        <span class="skill-pill">KPI dashboards</span>
-        <span class="skill-pill">Performance reporting</span>
-        <span class="skill-pill">Forecasting</span>
-        <span class="skill-pill">Trend analysis</span>
-        <span class="skill-pill">Data visualization</span>
-        <span class="skill-pill">
-          <svg class="pill-logo tableau-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M7.5 16.5l9-9" stroke-linecap="round" /></svg>
-          Tableau
-        </span>
         <span class="skill-pill">
           <svg class="pill-logo powerbi-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #F2C811;"><rect x="3" y="12" width="4" height="9" rx="1" /><rect x="10" y="7" width="4" height="14" rx="1" /><rect x="17" y="2" width="4" height="19" rx="1" /></svg>
           Power BI
+        </span>
+        <span class="skill-pill">
+          <svg class="pill-logo tableau-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v18M3 12h18M7.5 7.5l9 9M7.5 16.5l9-9" stroke-linecap="round" /></svg>
+          Tableau
         </span>
         <span class="skill-pill">
           <svg class="pill-logo excel-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #107C41;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2l5 5h-5V4zm-7 16V6h6v4a1 1 0 0 0 1 1h4v9H6z"/><path d="M8 10l3 4-3 4h2l2-3 2 3h2l-3-4 3-4h-2l-2 3-2-3H8z"/></svg>
@@ -2438,31 +2468,37 @@
           <svg class="pill-logo powerquery-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z M4 12h16 M12 4v16" stroke-dasharray="2" /><path d="M8 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" /></svg>
           Power Query
         </span>
-      </div>
-    </div>
-
-    <div class="skills-group reveal" id="skills-ops">
-      <div class="skills-group-label">Operations &amp; Process Improvement</div>
-      <div class="skills-pills">
-        <span class="skill-pill">Workflow optimization</span>
-        <span class="skill-pill">Process documentation</span>
-        <span class="skill-pill">Cross-functional team collaboration</span>
-        <span class="skill-pill">Lean principles</span>
-        <span class="skill-pill">Quality management</span>
-      </div>
-    </div>
-
-    <div class="skills-group reveal" id="skills-data">
-      <div class="skills-group-label">Data Management &amp; Engineering</div>
-      <div class="skills-pills">
         <span class="skill-pill">
           <svg class="pill-logo sql-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
           SQL
         </span>
+        <span class="skill-pill">Performance metrics</span>
+        <span class="skill-pill">Dashboard development</span>
+        <span class="skill-pill">Data validation</span>
+      </div>
+    </div>
+
+    <div class="skills-group reveal" id="skills-finance">
+      <div class="skills-group-label">Financial &amp; Administrative Governance</div>
+      <div class="skills-pills">
+        <span class="skill-pill">Program budgeting</span>
+        <span class="skill-pill">Resource allocation</span>
+        <span class="skill-pill">Audit support</span>
+        <span class="skill-pill">Regulatory standards compliance</span>
+        <span class="skill-pill">Expenditure tracking</span>
+        <span class="skill-pill">Cayuse</span>
+      </div>
+    </div>
+
+    <div class="skills-group reveal" id="skills-data">
+      <div class="skills-group-label">Research &amp; Data Engineering</div>
+      <div class="skills-pills">
         <span class="skill-pill">
           <svg class="pill-logo python-logo" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25 2.5a1.75 1.75 0 0 0-1.75 1.75v3h3.5a.75.75 0 0 1 .75.75v3.5a1.75 1.75 0 0 0 1.75 1.75h3a1.75 1.75 0 0 0 1.75-1.75v-3.5a3.5 3.5 0 0 0-3.5-3.5h-1v-2a1.75 1.75 0 0 0-1.75-1.75h-3.5zM9.75 21.5a1.75 1.75 0 0 0 1.75-1.75v-3h-3.5a.75.75 0 0 1-.75-.75v-3.5a1.75 1.75 0 0 0-1.75-1.75h-3a1.75 1.75 0 0 0-1.75 1.75v3.5a3.5 3.5 0 0 0 3.5 3.5h1v2a1.75 1.75 0 0 0 1.75 1.75h3.5z" /></svg>
           Python
         </span>
+        <span class="skill-pill">R</span>
+        <span class="skill-pill">Qualitative coding</span>
         <span class="skill-pill">
           <svg class="pill-logo pandas-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #130754;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 12c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 3c-1.66 0-3-1.34-3-3h6c0 1.66-1.34 3-3 3z" /></svg>
           Pandas
@@ -2489,13 +2525,6 @@
           <svg class="pill-logo mongodb-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #13aa52;"><path d="M12 2c-.2 0-.4 0-.6.1C8.6 3.1 6 6.8 6 11.2c0 4.8 2.7 8.2 5.4 9.8.3.2.5.3.6.3.1 0 .3-.1.6-.3 2.7-1.6 5.4-5 5.4-9.8 0-4.4-2.6-8.1-5.4-9.1-.2-.1-.4-.1-.6-.1zm0 2.3c2.1 1 3.9 3.9 3.9 6.9 0 3.6-1.8 6.4-3.9 7.8V4.3z" /></svg>
           MongoDB
         </span>
-        <span class="skill-pill">
-          <svg class="pill-logo dbt-logo" viewBox="0 0 24 24" fill="currentColor" style="color: #FF6B4A;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.6 14.2v-7.9h2.3c2 0 3.3 1.2 3.3 3.9S14.7 16.2 12.7 16.2h-2.3z" /></svg>
-          dbt
-        </span>
-        <span class="skill-pill">ETL workflows</span>
-        <span class="skill-pill">Data validation</span>
-        <span class="skill-pill">Structured reporting frameworks</span>
       </div>
     </div>
   </section>
@@ -2514,7 +2543,7 @@
     <div class="education-grid">
       <div class="edu-card reveal">
         <div class="edu-degree">M.S. Engineering Management</div>
-        <div class="edu-institution">California State University Northridge</div>
+        <div class="edu-institution">California State University, Northridge</div>
         <div class="edu-note">STEM-designated</div>
         <div class="edu-meta">
           <span class="edu-meta-item">GPA: 3.63/4.0</span>
@@ -2522,13 +2551,12 @@
         </div>
         <div class="edu-coursework-label">Coursework</div>
         <div class="edu-course-grid">
+          <span class="course-pill">Project Management</span>
           <span class="course-pill">Data Analytics</span>
           <span class="course-pill">Financial Analysis</span>
-          <span class="course-pill">Project Management</span>
-          <span class="course-pill">Operations &amp; Production</span>
+          <span class="course-pill">Operations &amp; Production Management</span>
           <span class="course-pill">Lean Manufacturing</span>
           <span class="course-pill">Quality Management</span>
-          <span class="course-pill">Product Design</span>
           <span class="course-pill">Leadership</span>
           <span class="course-pill">Entrepreneurship &amp; Innovation</span>
         </div>
@@ -2543,11 +2571,11 @@
         </div>
         <div class="edu-coursework-label">Coursework</div>
         <div class="edu-course-grid">
-          <span class="course-pill">DBMS</span>
+          <span class="course-pill">Database Management Systems</span>
           <span class="course-pill">Business Intelligence</span>
-          <span class="course-pill">AI/ML</span>
-          <span class="course-pill">Data Mining</span>
           <span class="course-pill">Probability &amp; Statistics</span>
+          <span class="course-pill">Data Mining</span>
+          <span class="course-pill">Artificial Intelligence</span>
         </div>
       </div>
     </div>
@@ -2568,7 +2596,7 @@
     <div class="reveal contact-grid-layout">
       <div class="contact-info">
         <h2 class="contact-headline">Let's Connect</h2>
-        <p class="contact-sub">Open to full-time roles in research administration, operations, and data engineering</p>
+        <p class="contact-sub">Seeking Program Manager and Operations roles to support strategic organizational initiatives</p>
         <div class="contact-links">
           <a href="mailto:kumardixhantrai@gmail.com" class="contact-link" id="contact-email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -2594,7 +2622,7 @@
               <rect x="2" y="9" width="4" height="12" />
               <circle cx="4" cy="4" r="2" />
             </svg>
-            linkedin.com/kumardixhantrai
+            linkedin.com/in/kumardixhantrai
           </a>
         </div>
         <div class="footer">© 2026 Kumar Dixhant Rai · Built with intention</div>
