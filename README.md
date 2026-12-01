@@ -1,6 +1,6 @@
 # Kumar Dixhant Rai — Professional Portfolio
 
-A premium, interactive, and fully responsive single-page portfolio website showcasing experience in **Program & Operations Management, Research Governance, and Data & AI Analytics**.
+A premium, interactive, and fully responsive single-page portfolio website showcasing experience in **Program & Operations Management, Strategic Planning, Research Governance, and Data Analysis**.
 
 Live Link: [kumardixhantrai0207.github.io/kumardixhantrai.github.io](https://kumardixhantrai0207.github.io/kumardixhantrai.github.io/)
 
@@ -14,10 +14,11 @@ Live Link: [kumardixhantrai0207.github.io/kumardixhantrai.github.io](https://kum
 * Synchronized interactive particle canvas background (particles dynamically adjust opacity and contrast according to the selected theme).
 
 ### 2. Custom Inline SVG Illustrations
-Each project features a custom split-pane layout containing interactive diagrams built entirely in responsive, theme-aware SVGs:
-* **MASt Project**: Animated learning hierarchy tree showing adaptive competency pathways.
-* **Pneumonia Detection**: Machine learning X-ray diagnostic scan animation with an active grid tracker.
-* **Grant Budget Dashboard**: Data chart showing cost curves, budget caps, and predictive forecast path grids.
+Each initiative features a custom split-pane layout containing interactive diagrams built entirely in responsive, theme-aware SVGs:
+* **AI-Assisted Deliberate Practice Research Pipelines**: Animated hierarchy tree representing adaptive curriculum analytical frameworks.
+* **Sponsored Research Financial Governance & Dashboards**: Data chart showing expenditure curves, budget bars, and predictive forecast paths.
+* **22 MW Solar Portfolio Operations & Reporting**: Stylized solar array grid and operational throughput flow diagram.
+* **MASt AI Educational Platform Implementation**: Modular dashboard wireframe with connected academic performance metric nodes.
 
 ### 3. Widescreen Visual Continuity
 * **CSS Grid Pattern Background**: A clean coordinate grid overlay running across the pages.
