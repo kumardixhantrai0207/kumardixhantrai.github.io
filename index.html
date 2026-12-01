@@ -15,7 +15,10 @@
 
   <script>
     (function () {
-      var saved = localStorage.getItem('theme-mode');
+      var saved = null;
+      try {
+        saved = localStorage.getItem('theme-mode');
+      } catch (e) {}
       var mode = (saved === 'system' || saved === 'light' || saved === 'dark') ? saved : 'system';
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
@@ -161,6 +164,7 @@
       transform: rotate(90deg) scale(0);
       opacity: 0;
     }
+    html:not([data-theme-mode]) .theme-toggle-btn .system-icon,
     html[data-theme-mode="system"] .theme-toggle-btn .system-icon,
     html[data-theme-mode="light"] .theme-toggle-btn .sun-icon,
     html[data-theme-mode="dark"] .theme-toggle-btn .moon-icon {
@@ -1114,6 +1118,58 @@
     .pub-link:focus-visible {
       outline: 2px solid var(--accent-teal);
       outline-offset: 4px;
+    }
+
+    .pub-title-link {
+      color: inherit;
+      transition: color 0.3s;
+    }
+
+    .pub-title-link:hover {
+      color: var(--accent-teal);
+    }
+
+    .pub-link-primary {
+      background: rgba(0, 212, 170, 0.12);
+      border-color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .pub-link-primary:hover {
+      background: rgba(0, 212, 170, 0.22);
+    }
+
+    html[data-theme="light"] .pub-badge {
+      border-color: rgba(13, 148, 136, 0.35);
+      background: rgba(13, 148, 136, 0.06);
+    }
+
+    html[data-theme="light"] .pub-link {
+      border-color: rgba(13, 148, 136, 0.4);
+    }
+
+    html[data-theme="light"] .pub-link:hover {
+      background: rgba(13, 148, 136, 0.1);
+      border-color: var(--accent-teal);
+    }
+
+    html[data-theme="light"] .pub-link-primary {
+      background: rgba(13, 148, 136, 0.12);
+      border-color: var(--accent-teal);
+    }
+
+    html[data-theme="light"] .pub-link-primary:hover {
+      background: rgba(13, 148, 136, 0.2);
+    }
+
+    .inline-pub-link {
+      color: var(--accent-teal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .inline-pub-link:hover {
+      opacity: 0.85;
     }
 
     /* ============================================
@@ -2176,9 +2232,10 @@
         <div class="timeline-org">Department of Mechanical Engineering, CSUN</div>
         <span class="timeline-date">May 2026 – Present</span>
         <ul class="timeline-bullets">
-          <li>Co-authored &ldquo;TacStyle: Personalizing Tactile Robot Policies using Structured Behavior
-            Representations&rdquo; (arXiv:2606.14862, cs.RO) under the supervision of Prof. Heramb Nemlekar; assisted
-            with experimental design, data collection, analysis, and literature reviews.</li>
+          <li>Co-authored <a href="https://arxiv.org/pdf/2606.14862" target="_blank" rel="noopener noreferrer"
+              class="inline-pub-link">&ldquo;TacStyle: Personalizing Tactile Robot Policies using Structured Behavior
+              Representations&rdquo; (arXiv:2606.14862, cs.RO)</a> under the supervision of Prof. Heramb Nemlekar;
+            assisted with experimental design, data collection, analysis, and literature reviews.</li>
           <li>Configured kinematic measurement systems and load cells; calibrated sensors to guarantee precise tactile
             and force data acquisition for real-world robotic testing.</li>
           <li>Collaborated with robotics research teams to interpret results, refine experimental workflows, and
@@ -2261,7 +2318,11 @@
             <span class="pub-badge">arXiv:2606.14862 · cs.RO (Robotics)</span>
             <span class="pub-meta-text">Submitted Jun 12, 2026 · 14 pages, 5 figures</span>
           </div>
-          <div class="project-name">TacStyle: Personalizing Tactile Robot Policies using Structured Behavior Representations</div>
+          <div class="project-name">
+            <a href="https://arxiv.org/pdf/2606.14862" target="_blank" rel="noopener noreferrer"
+              class="pub-title-link">TacStyle: Personalizing Tactile Robot Policies using Structured Behavior
+              Representations</a>
+          </div>
           <div class="pub-authors">
             Kevin Robledo, Matías I. Torres Galaz, <span class="pub-author-self">Kumar Dixhant Rai</span>, Shelly Sara Ulman, Tasmia Tasrin, Heramb Nemlekar
           </div>
@@ -2281,8 +2342,8 @@
             language-conditioned policies. Contributed to experimental design, kinematic measurement and load-cell sensor
             calibration, real-world data acquisition, and analysis with Prof. Heramb Nemlekar&apos;s lab at CSUN.</p>
           <div class="pub-actions">
-            <a href="https://arxiv.org/abs/2606.14862" target="_blank" rel="noopener noreferrer" class="pub-link">View on arXiv ↗</a>
-            <a href="https://arxiv.org/pdf/2606.14862" target="_blank" rel="noopener noreferrer" class="pub-link">Read PDF ↗</a>
+            <a href="https://arxiv.org/pdf/2606.14862" target="_blank" rel="noopener noreferrer" class="pub-link pub-link-primary">Read Publication (PDF) ↗</a>
+            <a href="https://arxiv.org/abs/2606.14862" target="_blank" rel="noopener noreferrer" class="pub-link">arXiv Abstract ↗</a>
             <a href="https://doi.org/10.48550/arXiv.2606.14862" target="_blank" rel="noopener noreferrer" class="pub-link">DOI ↗</a>
           </div>
         </div>
@@ -3211,30 +3272,52 @@
       statObserver.observe(statEl);
 
       // ==========================================
-      // SCROLL REVEAL — IntersectionObserver
+      // SCROLL REVEAL — IntersectionObserver + Viewport Fallback
       // ==========================================
       const revealElements = document.querySelectorAll('.reveal');
+
+      function revealElement(el) {
+        if (el.classList.contains('visible')) return;
+        el.classList.add('visible');
+
+        // If this is a skills group, cascade the pills
+        const pills = el.querySelectorAll('.skill-pill');
+        if (pills.length > 0) {
+          pills.forEach((pill, i) => {
+            setTimeout(() => {
+              pill.classList.add('visible');
+            }, i * 40);
+          });
+        }
+      }
 
       const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            revealElement(entry.target);
             revealObserver.unobserve(entry.target);
-
-            // If this is a skills group, cascade the pills
-            const pills = entry.target.querySelectorAll('.skill-pill');
-            if (pills.length > 0) {
-              pills.forEach((pill, i) => {
-                setTimeout(() => {
-                  pill.classList.add('visible');
-                }, i * 40);
-              });
-            }
           }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.01 });
 
       revealElements.forEach(el => revealObserver.observe(el));
+
+      function revealInView() {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        revealElements.forEach(el => {
+          if (el.classList.contains('visible')) return;
+          const rect = el.getBoundingClientRect();
+          if ((rect.top < viewportHeight && rect.bottom > 0) || rect.bottom <= 0) {
+            revealElement(el);
+            revealObserver.unobserve(el);
+          }
+        });
+      }
+
+      revealInView();
+      window.addEventListener('load', revealInView);
+      window.addEventListener('scroll', revealInView, { passive: true });
+      window.addEventListener('hashchange', () => setTimeout(revealInView, 50));
 
       // ==========================================
       // TIMELINE LINE DRAW
@@ -3277,18 +3360,31 @@
       const THEME_MODES = ['system', 'light', 'dark'];
       const systemColorScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
-      function getSavedThemeMode() {
-        const saved = localStorage.getItem('theme-mode');
-        return THEME_MODES.includes(saved) ? saved : 'system';
+      function readStoredThemeMode() {
+        try {
+          const saved = localStorage.getItem('theme-mode');
+          return THEME_MODES.includes(saved) ? saved : 'system';
+        } catch (e) {
+          return 'system';
+        }
       }
 
+      function writeStoredThemeMode(mode) {
+        try {
+          localStorage.setItem('theme-mode', mode);
+        } catch (e) {}
+      }
+
+      let currentThemeMode = readStoredThemeMode();
+
       function applyTheme(mode, persist) {
-        const resolved = mode === 'system' ? (systemColorScheme.matches ? 'dark' : 'light') : mode;
-        document.documentElement.setAttribute('data-theme-mode', mode);
+        currentThemeMode = THEME_MODES.includes(mode) ? mode : 'system';
+        const resolved = currentThemeMode === 'system' ? (systemColorScheme.matches ? 'dark' : 'light') : currentThemeMode;
+        document.documentElement.setAttribute('data-theme-mode', currentThemeMode);
         document.documentElement.setAttribute('data-theme', resolved);
 
         if (persist) {
-          localStorage.setItem('theme-mode', mode);
+          writeStoredThemeMode(currentThemeMode);
         }
 
         if (themeToggleBtn) {
@@ -3297,8 +3393,8 @@
             light: 'Theme: Light — click to switch to Dark',
             dark: 'Theme: Dark — click to follow System'
           };
-          themeToggleBtn.setAttribute('aria-label', labels[mode]);
-          themeToggleBtn.setAttribute('title', labels[mode]);
+          themeToggleBtn.setAttribute('aria-label', labels[currentThemeMode]);
+          themeToggleBtn.setAttribute('title', labels[currentThemeMode]);
         }
 
         // Reinitialize particles to use the correct contrast and colors
@@ -3312,10 +3408,10 @@
         }
       }
 
-      applyTheme(getSavedThemeMode(), false);
+      applyTheme(currentThemeMode, false);
 
       function handleSystemThemeChange() {
-        if (getSavedThemeMode() === 'system') {
+        if (currentThemeMode === 'system') {
           applyTheme('system', false);
         }
       }
@@ -3327,8 +3423,7 @@
       }
 
       function toggleTheme() {
-        const currentMode = getSavedThemeMode();
-        const nextMode = THEME_MODES[(THEME_MODES.indexOf(currentMode) + 1) % THEME_MODES.length];
+        const nextMode = THEME_MODES[(THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length];
         applyTheme(nextMode, true);
       }
 
