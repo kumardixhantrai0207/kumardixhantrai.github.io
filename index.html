@@ -182,7 +182,7 @@
       flex-direction: column;
       z-index: 100;
       pointer-events: auto;
-      height: 320px;
+      height: 360px;
       justify-content: space-between;
     }
     @media (max-width: 1400px) {
@@ -1173,6 +1173,60 @@
     }
 
     /* ============================================
+       RESEARCH VISION & FOCUS
+       ============================================ */
+    .vision-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 8px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.3s, box-shadow 0.4s var(--ease-out-expo);
+    }
+
+    .vision-card:hover {
+      border-color: var(--accent-teal);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .vision-eyebrow {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 12px;
+    }
+
+    .vision-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .vision-body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.85;
+      text-align: justify;
+      margin-bottom: 24px;
+    }
+
+    .vision-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ============================================
        SKILLS
        ============================================ */
     .skills-group {
@@ -1815,7 +1869,7 @@
       }
 
       .nav-links {
-        gap: 12px;
+        gap: 10px;
       }
 
       .nav-links a {
@@ -1860,11 +1914,13 @@
         left: -32px;
       }
 
-      .project-card {
+      .project-card,
+      .vision-card {
         padding: 28px;
       }
 
-      .project-name {
+      .project-name,
+      .vision-title {
         font-size: 22px;
       }
 
@@ -1979,20 +2035,24 @@
         <span class="tracker-num">04</span>
         <span class="tracker-text">Publications</span>
       </a>
-      <a href="#projects" class="tracker-item" data-sec="projects">
+      <a href="#research-vision" class="tracker-item" data-sec="research-vision">
         <span class="tracker-num">05</span>
+        <span class="tracker-text">Research</span>
+      </a>
+      <a href="#projects" class="tracker-item" data-sec="projects">
+        <span class="tracker-num">06</span>
         <span class="tracker-text">Projects</span>
       </a>
       <a href="#skills" class="tracker-item" data-sec="skills">
-        <span class="tracker-num">06</span>
+        <span class="tracker-num">07</span>
         <span class="tracker-text">Skills</span>
       </a>
       <a href="#education" class="tracker-item" data-sec="education">
-        <span class="tracker-num">07</span>
+        <span class="tracker-num">08</span>
         <span class="tracker-text">Education</span>
       </a>
       <a href="#contact" class="tracker-item" data-sec="contact">
-        <span class="tracker-num">08</span>
+        <span class="tracker-num">09</span>
         <span class="tracker-text">Contact</span>
       </a>
     </div>
@@ -2006,6 +2066,7 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#publications">Publications</a>
+        <a href="#research-vision">Research</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
@@ -2386,6 +2447,40 @@
             </g>
           </svg>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESEARCH VISION & FOCUS ========== -->
+  <section id="research-vision" class="section">
+    <div class="bg-abstract-lines" style="opacity: 0.12;">
+      <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 80 380 Q 380 120, 680 280 T 1140 160" fill="none" stroke="var(--accent-teal)" stroke-width="1.2" opacity="0.25" />
+        <path d="M 120 420 Q 420 160, 720 320 T 1160 200" fill="none" stroke="var(--accent-blue)" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.2" />
+        <circle cx="680" cy="280" r="140" fill="none" stroke="var(--border-color)" stroke-width="0.6" opacity="0.3" />
+        <circle cx="680" cy="280" r="3" fill="var(--accent-teal)" opacity="0.6" />
+      </svg>
+    </div>
+    <div class="section-label reveal">Research Vision &amp; Focus</div>
+
+    <div class="vision-card reveal" id="research-vision-card">
+      <div class="vision-eyebrow">Research Focus</div>
+      <h2 class="vision-title">Human–AI Co-Thinking, Preference Alignment &amp; Skill Formation</h2>
+      <p class="vision-body">
+        My research bridges Computer Science, Human–AI Interaction, and Systems Engineering to design intelligent
+        systems that strengthen human judgment and cognitive skill formation rather than replacing critical thinking.
+        Across my work—from engineering automated Python and R telemetry pipelines for AI-assisted deliberate practice
+        in the <a href="https://denizmarti.com/#research" target="_blank" rel="noopener noreferrer"
+          class="inline-pub-link">CORE-AI Lab</a>, to modeling human preference representations for adaptive robotics in
+        <a href="https://arxiv.org/abs/2606.14862" target="_blank" rel="noopener noreferrer"
+          class="inline-pub-link">TacStyle</a> (CoRL 2026), to deploying the MASt AI educational platform at scale—I
+        focus on building empirical, human-centered AI tools that cultivate deeper expertise, calibrated trust, and
+        measurable learning outcomes.
+      </p>
+      <div class="vision-pills">
+        <span class="tech-pill">Human–AI Co-Thinking</span>
+        <span class="tech-pill">Preference Alignment</span>
+        <span class="tech-pill">Cognitive Skill Formation</span>
       </div>
     </div>
   </section>
