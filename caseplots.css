@@ -1,0 +1,106 @@
+.caseplot {
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:20px 4%;
+  margin:26px 0;
+  font:400 14px/1.4 Inter,Arial,sans-serif;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  container-type:inline-size
+}
+.caseplot[data-chart=funding] {padding-top:16px;padding-bottom:16px}
+.caseplot[data-chart=funding] .cp-heading {margin:13px 0 10px}
+.caseplot[data-chart=funding] .cp-row+.cp-row {margin-top:8px}
+.caseplot[data-chart=funding] .cp-note {margin-top:10px}
+.caseplot .cp-title {
+  font:400 11px/1.4 'DM Mono',monospace;
+  color:var(--sub);
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  margin-bottom:14px
+}
+.caseplot .cp-switch {
+  display:flex;
+  background:var(--paper);
+  padding:3px;
+  border-radius:10px;
+  border:1px solid var(--rule)
+}
+.caseplot .cp-control {
+  appearance:none;
+  font:inherit;
+  font-size:13px;
+  flex:1 0 auto;
+  letter-spacing:-.02em;
+  min-height:38px;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--sub);
+  padding:3px;
+  line-height:1.15;
+  background:transparent;
+  text-align:center;
+  border:1px solid transparent;
+  border-radius:7px;
+  transition:color .23s,background .23s,box-shadow .23s
+}
+.caseplot .cp-control:hover {color:var(--ink)}
+.caseplot .cp-control[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.caseplot .cp-control:focus {outline:2px solid var(--accent);outline-offset:1px}
+.caseplot .cp-control:focus:not(:focus-visible) {outline:none}
+.caseplot .cp-heading,
+.caseplot .cp-row {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-column-gap:10px;align-items:center}
+.caseplot .cp-heading {margin:18px 0 13px}
+.caseplot .cp-heading span {font-size:16px;line-height:1.22;letter-spacing:-.032em}
+.caseplot .cp-heading strong {font-weight:400;font-size:30px;letter-spacing:-.055em;line-height:1.12}
+.caseplot .cp-row {font-size:13px;line-height:1.23}
+.caseplot .cp-row + .cp-row {margin-top:10px}
+.caseplot .cp-row b {font:400 13px/1.23 'DM Mono',monospace}
+.caseplot .cp-track {grid-column:1/-1;height:6px;border-radius:5px;background:var(--rule);margin-top:5px;overflow:hidden}
+.caseplot .cp-track>div {height:100%;border-radius:inherit;background:var(--accent);transform-origin:left}
+.caseplot[data-chart=energy] .cp-track {height:10px}
+.caseplot[data-chart=energy] .cp-row:first-child .cp-track>div {background:var(--sub)}
+.caseplot .cp-note {color:var(--sub);font-size:12px;line-height:1.43;margin-top:15px}
+.caseplot .cp-path {padding:0;margin:17px -3% 0;border:0;background:transparent}
+.caseplot .cp-path .cp-control {position:relative;border:0;padding:0;flex:1 1 0%;flex-direction:column;line-height:1.4}
+.caseplot .cp-path .cp-control[aria-pressed=true] {color:var(--ink);background:transparent}
+.caseplot .cp-path .cp-control+.cp-control:before {
+  content:'';
+  position:absolute;
+  right:calc(50% + 29px);
+  top:24px;
+  width:calc(100% - 58px);
+  border-top:1px dashed var(--sub);
+  opacity:.7;
+  pointer-events:none
+}
+.caseplot .cp-badge {display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-bottom:8px;background:var(--paper);border:1px solid var(--rule);transition:transform .35s,color .35s,background .35s}
+.caseplot .cp-control[aria-pressed=true] .cp-badge {color:#091218;background:#ff9057;border-color:#ff9057}
+.caseplot .cp-control:hover .cp-badge {transform:translateY(-2px)}
+.caseplot .cp-step {border-top:1px solid var(--rule);padding-top:17px;margin-top:18px}
+.caseplot .cp-step strong {display:block;font:700 17px/1.25 Inter,Arial,sans-serif;letter-spacing:-.032em}
+.caseplot .cp-step>div {color:var(--sub);margin-top:6px;line-height:1.5}
+@container (max-width: 330px) {
+  .caseplot .cp-heading strong {font-size:24px}
+  .caseplot .cp-control {font-size:12px}
+  .caseplot .cp-heading span {font-size:15px}
+  .caseplot .cp-step>div {font-size:13px}
+}
+@media(max-width:400px) {
+  .caseplot .cp-control {font-size:12px}
+  .caseplot .cp-heading strong {font-size:24px}
+  .caseplot .cp-heading span {font-size:15px}
+  .caseplot .cp-step>div {font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .caseplot .cp-track>div {animation:cp-grow .62s cubic-bezier(.22,.8,.18,1) backwards}
+  .caseplot .cp-step>* {animation:cp-fade .38s ease-out both}
+  .caseplot .cp-control[aria-pressed=true] .cp-badge svg {animation:cp-fade .3s ease-out both}
+}
+@keyframes cp-grow {from {transform:scaleX(0)}}
+@keyframes cp-fade {from {opacity:0;transform:translateY(4px)}}

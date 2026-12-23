@@ -1,40 +1,34 @@
-# Kumar Dixhant Rai — Professional Portfolio
+# Kumar Dixhant Rai · Horizon
 
-A premium, interactive, and fully responsive single-page portfolio website showcasing experience in **Program & Operations Management, Strategic Planning, Research Governance, and Data Analysis**.
+A personal portfolio about program management, solar operations, and research. This is a static website with local fonts, images, audio synthesis and a one-page PDF résumé. It uses no build step, server code, analytics, or API keys.
 
-Live Link: [kumardixhantrai0207.github.io/kumardixhantrai.github.io](https://kumardixhantrai0207.github.io/kumardixhantrai.github.io/)
+## Run locally
 
----
+Open `index.html` in a current browser. To try the site through a local web server, run `python3 -m http.server 8000` from this directory and visit [localhost](http://localhost:8000/). The external research, publication, and LinkedIn links require an internet connection.
 
-## 🚀 Key Features
+## Publish on GitHub Pages
 
-### 1. System-Aware Light & Dark Themes
-* Automatically follows the OS `prefers-color-scheme` dark/light mode setting by default, updating live when system appearance changes.
-* 3-state header theme switcher (`System` → `Light` → `Dark`) with persistent `localStorage` memory across sessions.
-* Synchronized interactive particle canvas background (particles dynamically adjust opacity and contrast according to the active theme).
+1. Review the email address, phone number, availability, work dates, results and résumé before publishing. The website and the PDF both include personal contact information.
+2. Back up your current portfolio. Extract the ZIP and place the contents directly in the folder that GitHub Pages publishes. Keep `index.html`, the JavaScript and CSS files, `.nojekyll`, and `assets/` together. Preserve any custom domain file already in your repository.
+3. Commit and push the changes to the branch used by Pages. If you are setting up a new site, choose the publishing branch and folder under **Settings → Pages**.
+4. Check the live site on a phone and a laptop. Open a case study, download the résumé, and check the email, phone and LinkedIn links.
 
-### 2. Custom Inline SVG Illustrations
-Each publication and initiative features a custom split-pane layout containing interactive diagrams built entirely in responsive, theme-aware SVGs:
-* **TacStyle Publication (`arXiv:2606.14862`)**: Structured latent preference space and continuous tactile/force trajectory diagram.
-* **AI-Assisted Deliberate Practice Research Pipelines**: Animated hierarchy tree representing adaptive curriculum analytical frameworks.
-* **Sponsored Research Financial Governance & Dashboards**: Data chart showing expenditure curves, budget bars, and predictive forecast paths.
-* **22 MW Solar Portfolio Operations & Reporting**: Stylized solar array grid and operational throughput flow diagram.
-* **MASt AI Educational Platform Implementation**: Modular dashboard wireframe with connected academic performance metric nodes.
+## Explore
 
-### 3. Widescreen Visual Continuity
-* **CSS Grid Pattern Background**: A clean coordinate grid overlay running across the pages.
-* **Vertical Scroll Tracker**: A left-hand margin progress tracker that highlights sections and fills dynamically from top to bottom as you scroll.
-* **3D Tilt Cards**: Interactive 3D mouse hover tilt effects on project cards and pillars.
-* **Custom Cursor**: Smooth lerp-follow cursor with hollow glowing ring expansions on hovers.
+- Use the moon or sun button to switch between sunset and moonlight. The browser remembers the scene locally when storage is available.
+- Click or tap the right side of the opening sky to send a shooting star across it. Pause motion with the round control beside the sound button. If your device requests reduced motion, the site starts still.
+- Choose **Sound** for the original ambient composition. The site starts silent and turns sound off when the tab is hidden.
+- Switch between grid and list under **Selected work**. Open a project, try the interactive tabs, and use **Next project** to move on. Press Escape to close a project. The tabs also accept the left and right arrow keys.
+- Move the pressure slider under **Research**. It illustrates contact pressure conceptually and uses no experimental measurements.
 
-### 4. Detailed Experience & Coursework tags
-* Coursework records formatted into responsive tag grids with hover highlights.
-* Comprehensive outline of grant planning operations (managing a $2.2M+ sponsored research portfolio across 7 NSF, NIH & industry awards, resolving $186K in discrepancies).
+## Update the site
 
----
+- `index.html` holds the copy, contact details, metadata, links, and the four case study templates. Keep each template ID in sync with its project button's `data-case` value.
+- `caseplots.js` contains the award data in thousands of dollars, the two reporting reductions, and the research and rollout steps. Update the corresponding text and totals in `index.html` if the data changes. The comparison charts use an index of 100 before each improvement. A plus sign on a funding amount indicates a minimum.
+- `style.css` controls the typography, colors, and layout. `caseplots.css` styles the interactive views.
+- `site.js` handles navigation, case studies, scene selection, the local clock and copying the email address. `motion.js` draws the sky and touch model. `score.js` creates audio in the browser using Web Audio.
+- Replace `assets/portrait.webp` or `assets/Kumar-Dixhant-Rai-Resume.pdf` to change the portrait or résumé. Keep the filenames to preserve the links.
+- The portrait comes from the original portfolio. The mountain scenes and project covers are AI-generated illustrations. `assets/series.webp` contains the four covers in reading order in a two-by-two grid.
+- Inter, Fraunces and DM Mono are bundled with their SIL Open Font License texts under `assets/fonts/`.
 
-## 🛠️ Technology Stack
-
-* **Core**: Semantic HTML5, Vanilla CSS3 (Custom Variables, Flexbox, CSS Grid), Vanilla JavaScript (ES6+).
-* **Animations**: CSS `@keyframes`, IntersectionObserver API, standard mouse listener matrix translations for 3D card rotations.
-* **Graphics**: Inline responsive SVG vector paths.
+The separate standalone HTML is a self-contained snapshot. For ongoing maintenance, edit and publish the files in this folder.
